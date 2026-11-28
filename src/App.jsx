@@ -9,7 +9,8 @@ function App() {
 
   return (
     <>
-    <p>Hello i am umar</p>
+    <h>Hi Friends!</h>
+    <p>I am Umar</p>
     </>
   )
 }
