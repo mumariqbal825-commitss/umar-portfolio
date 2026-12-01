@@ -4,6 +4,8 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 import Navbar from './components/navbar'
+import HeroSection from './components/landing-section'
+import ContactMe from './components/contactMe'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -11,7 +13,8 @@ function App() {
   return (
     <>
     < Navbar />
-    <h1>Hi Friends!</h1>
+    < HeroSection />
+    < ContactMe />
     <p>I am Umar</p>
     </>
   )

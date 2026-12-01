@@ -4,8 +4,7 @@ import logo from "../assets/logo.png"
 function Navbar() {
     return(
         <dev>
-            <HStack justify="space-between" w="100%" bg="#163A5F" textColor={"white"} px={{ base: 2, md: 6 }} py={{base:3, md: 4}}
-  py={4}>
+            <HStack justify="space-between" w="100%" bg="#163A5F" textColor={"white"} px={{ base: 2, md: 6 }} py={{base:3, md: 4}}>
                 <Box ml={5}>
                     <Image
                         boxSize={{ base: "40px", md: "50px" }}
