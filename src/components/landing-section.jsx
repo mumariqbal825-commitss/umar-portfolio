@@ -10,6 +10,8 @@ import {
 } from "@chakra-ui/react";
 
 import heroBg from "../assets/hero-section.png";
+import ContactMe from "./contactMe";
+import { a } from "framer-motion/m";
 
 function HeroSection() {
   return (
@@ -112,6 +114,8 @@ function HeroSection() {
           flexWrap="wrap"
         >
           <Button
+          as="a"
+          href="#Projuct"
             colorScheme="blue"
             size={{ base: "xs", md: "lg" }}
           >
@@ -119,6 +123,8 @@ function HeroSection() {
           </Button>
 
           <Button
+            as="a"
+            href="#contact"
             variant="outline"
             color="white"
             borderColor="white"

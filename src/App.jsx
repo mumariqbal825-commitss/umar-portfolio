@@ -6,6 +6,7 @@ import './App.css'
 import Navbar from './components/navbar'
 import HeroSection from './components/landing-section'
 import ContactMe from './components/contactMe'
+import AboutSection from './components/about'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -14,8 +15,8 @@ function App() {
     <>
     < Navbar />
     < HeroSection />
+    <AboutSection />
     < ContactMe />
-    <p>I am Umar</p>
     </>
   )
 }

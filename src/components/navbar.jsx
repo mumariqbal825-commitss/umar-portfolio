@@ -20,9 +20,10 @@ function Navbar() {
                      fontSize={{ base: "xs", md: "lg" }}
                       >
                         <Link href="/" fontSize="lg">Home</Link>
-                        <Link href="/projects" fontSize="lg">Projects</Link>
-                        <Link href="/contact" fontSize="lg">Contact</Link>  
-                        <Link href="/about" fontSize="lg">About</Link>
+                        <Link href="#about" fontSize="lg">About</Link>                   
+                        <Link href="#Projuct" fontSize="lg">Projects</Link>
+                        <Link href="#contact" fontSize="lg">Contact</Link>
+
                     </HStack>                          
                 </Box>                
             </HStack>
