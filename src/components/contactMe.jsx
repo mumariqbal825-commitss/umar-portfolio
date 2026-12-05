@@ -18,19 +18,20 @@ import {
 
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useToast } from "@chakra-ui/react";
 
 function ContactMe() {
+  const toast = useToast();
 
-  // Formik configuration
   const formik = useFormik({
-    initialValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
+initialValues: {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  website: "",
+},
 
-    // Yup validation
     validationSchema: Yup.object({
       name: Yup.string()
         .min(3, "Name must be at least 3 characters")
@@ -48,14 +49,58 @@ function ContactMe() {
         .required("Message is required"),
     }),
 
-    // Form submission
-    onSubmit: (values, { resetForm, setSubmitting }) => {
-      console.log("Form Data:", values);
 
-      // Connect your backend or email service here
-      setSubmitting(false);
-      resetForm();
-    },
+onSubmit: async (values, { resetForm, setSubmitting }) => {
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/contact",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to send message");
+    }
+
+    resetForm();
+
+    toast({
+      title: "Message Sent Successfully!",
+      description: "Thank you for contacting me. I'll get back to you soon.",
+      status: "success",
+      duration: 5000,
+      isClosable: true,
+      position: "top",
+    });
+
+    if (!data.emailSent) {
+      console.warn("Email notification failed, but message was saved.");
+    }
+
+  } catch (error) {
+    console.error("Contact form error:", error);
+
+    toast({
+      title: "Something went wrong",
+      description: error.message || "Please try again later.",
+      status: "error",
+      duration: 5000,
+      isClosable: true,
+      position: "top",
+    });
+
+  } finally {
+    setSubmitting(false);
+  }
+},
+
   });
 
   return (
@@ -166,9 +211,24 @@ function ContactMe() {
             bg="white"
             p={{ base: 6, md: 10 }}
           >
-            <form onSubmit={formik.handleSubmit}>
-              <VStack spacing={5} align="stretch">
+ <form onSubmit={formik.handleSubmit}>
+  <VStack spacing={5} align="stretch">
 
+    {/* Honeypot Field - Spam Protection */}
+    <Box
+      position="absolute"
+      left="-9999px"
+      aria-hidden="true"
+    >
+      <Input
+        name="website"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        value={formik.values.website}
+        onChange={formik.handleChange}
+      />
+    </Box>
                 <Heading
                   color="#163A5F"
                   fontSize="2xl"
