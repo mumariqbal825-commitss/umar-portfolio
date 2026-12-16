@@ -154,7 +154,9 @@ onSubmit: async (values, { resetForm, setSubmitting }) => {
           <Box
             bg="#163A5F"
             color="white"
-            p={{ base: 6, md: 10 }}
+            p={{ base: 6, md: 10 }}       
+            order={{ base: 2, md: 1 }}
+
           >
             <VStack
               align="flex-start"
@@ -210,6 +212,7 @@ onSubmit: async (values, { resetForm, setSubmitting }) => {
           <Box
             bg="white"
             p={{ base: 6, md: 10 }}
+            order={{ base: 1, md: 2 }}
           >
  <form onSubmit={formik.handleSubmit}>
   <VStack spacing={5} align="stretch">

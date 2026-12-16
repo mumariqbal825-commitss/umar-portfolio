@@ -24,6 +24,7 @@ function HeroSection() {
       display="flex"
       alignItems="center"
       bg="#163A5F"
+      marginTop="55"
 
       // Desktop background
       bgImage={{
