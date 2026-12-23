@@ -329,7 +329,7 @@ function AboutSection() {
 
           {/* Professional Experience */}
 
-          <Box mt={{ base: 14, md: 20 }} id="Projuct">
+          <Box mt={{ base: 14, md: 20 }} id="projects">
 
             <VStack align="flex-start" spacing={2} mb={7}>
               <Text
