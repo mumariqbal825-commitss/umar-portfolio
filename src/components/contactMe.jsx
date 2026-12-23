@@ -24,13 +24,13 @@ function ContactMe() {
   const toast = useToast();
 
   const formik = useFormik({
-initialValues: {
-  name: "",
-  email: "",
-  subject: "",
-  message: "",
-  website: "",
-},
+    initialValues: {
+      name: "",
+      email: "",
+      subject: "",
+      message: "",
+      website: "",
+    },
 
     validationSchema: Yup.object({
       name: Yup.string()
@@ -50,56 +50,56 @@ initialValues: {
     }),
 
 
-onSubmit: async (values, { resetForm, setSubmitting }) => {
-  try {
-    const response = await fetch(
-      "http://api.umardev.com/api/contact",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(values),
+    onSubmit: async (values, { resetForm, setSubmitting }) => {
+      try {
+        const response = await fetch(
+          "http://api.umardev.com/api/contact",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(values),
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Failed to send message");
+        }
+
+        resetForm();
+
+        toast({
+          title: "Message Sent Successfully!",
+          description: "Thank you for contacting me. I'll get back to you soon.",
+          status: "success",
+          duration: 5000,
+          isClosable: true,
+          position: "top",
+        });
+
+        if (!data.emailSent) {
+          console.warn("Email notification failed, but message was saved.");
+        }
+
+      } catch (error) {
+        console.error("Contact form error:", error);
+
+        toast({
+          title: "Something went wrong",
+          description: error.message || "Please try again later.",
+          status: "error",
+          duration: 5000,
+          isClosable: true,
+          position: "top",
+        });
+
+      } finally {
+        setSubmitting(false);
       }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to send message");
-    }
-
-    resetForm();
-
-    toast({
-      title: "Message Sent Successfully!",
-      description: "Thank you for contacting me. I'll get back to you soon.",
-      status: "success",
-      duration: 5000,
-      isClosable: true,
-      position: "top",
-    });
-
-    if (!data.emailSent) {
-      console.warn("Email notification failed, but message was saved.");
-    }
-
-  } catch (error) {
-    console.error("Contact form error:", error);
-
-    toast({
-      title: "Something went wrong",
-      description: error.message || "Please try again later.",
-      status: "error",
-      duration: 5000,
-      isClosable: true,
-      position: "top",
-    });
-
-  } finally {
-    setSubmitting(false);
-  }
-},
+    },
 
   });
 
@@ -154,7 +154,7 @@ onSubmit: async (values, { resetForm, setSubmitting }) => {
           <Box
             bg="#163A5F"
             color="white"
-            p={{ base: 6, md: 10 }}       
+            p={{ base: 6, md: 10 }}
             order={{ base: 2, md: 1 }}
 
           >
@@ -214,24 +214,24 @@ onSubmit: async (values, { resetForm, setSubmitting }) => {
             p={{ base: 6, md: 10 }}
             order={{ base: 1, md: 2 }}
           >
- <form onSubmit={formik.handleSubmit}>
-  <VStack spacing={5} align="stretch">
+            <form onSubmit={formik.handleSubmit}>
+              <VStack spacing={5} align="stretch">
 
-    {/* Honeypot Field - Spam Protection */}
-    <Box
-      position="absolute"
-      left="-9999px"
-      aria-hidden="true"
-    >
-      <Input
-        name="website"
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        value={formik.values.website}
-        onChange={formik.handleChange}
-      />
-    </Box>
+                {/* Honeypot Field - Spam Protection */}
+                <Box
+                  position="absolute"
+                  left="-9999px"
+                  aria-hidden="true"
+                >
+                  <Input
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formik.values.website}
+                    onChange={formik.handleChange}
+                  />
+                </Box>
                 <Heading
                   color="#163A5F"
                   fontSize="2xl"

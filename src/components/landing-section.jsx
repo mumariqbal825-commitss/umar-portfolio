@@ -115,12 +115,13 @@ function HeroSection() {
           flexWrap="wrap"
         >
           <Button
-          as="a"
-          href="#Projuct"
+            as="a"
+            href="/umar-cv.pdf"
+            download
             colorScheme="blue"
             size={{ base: "xs", md: "lg" }}
           >
-            View Projects
+            Download CV ↓
           </Button>
 
           <Button

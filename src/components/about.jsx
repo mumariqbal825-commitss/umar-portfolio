@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { FaCss3Alt } from "react-icons/fa";
+import './about.css';
 import {
   Box,
   Container,
@@ -99,14 +100,12 @@ function AboutSection() {
           {/* Left Image */}
 
           <GridItem>
-            <Box
+            <Box className="aboutImg"
               maxW={{ base: "380px", md: "100%" }}
               mx="auto"
               overflow="hidden"
               borderRadius="2xl"
               boxShadow="xl"
-              border="4px solid"
-              borderColor="white"
               transition="transform 0.3s"
               _hover={{
                 transform: "translateY(-5px)",
@@ -328,107 +327,107 @@ function AboutSection() {
           </SimpleGrid>
 
 
-{/* Professional Experience */}
+          {/* Professional Experience */}
 
-<Box mt={{ base: 14, md: 20 }} id="Projuct">
+          <Box mt={{ base: 14, md: 20 }} id="Projuct">
 
-  <VStack align="flex-start" spacing={2} mb={7}>
-    <Text
-      color="blue.600"
-      fontWeight="bold"
-      letterSpacing="2px"
-      fontSize="sm"
-    >
-      PROFESSIONAL EXPERIENCE
-    </Text>
+            <VStack align="flex-start" spacing={2} mb={7}>
+              <Text
+                color="blue.600"
+                fontWeight="bold"
+                letterSpacing="2px"
+                fontSize="sm"
+              >
+                PROFESSIONAL EXPERIENCE
+              </Text>
 
-    <Heading
-      color="#163A5F"
-      fontSize={{ base: "2xl", md: "3xl" }}
-    >
-      My Development Experience
-    </Heading>
+              <Heading
+                color="#163A5F"
+                fontSize={{ base: "2xl", md: "3xl" }}
+              >
+                My Development Experience
+              </Heading>
 
-    <Text color="gray.600">
-      Practical experience in building and customizing
-      modern e-commerce websites.
-    </Text>
-  </VStack>
+              <Text color="gray.600">
+                Practical experience in building and customizing
+                modern e-commerce websites.
+              </Text>
+            </VStack>
 
-  <VStack align="stretch" spacing={4}>
+            <VStack align="stretch" spacing={4}>
 
-    {/* Shopify */}
-    <HStack
-      bg="white"
-      p={{ base: 4, md: 6 }}
-      borderRadius="xl"
-      boxShadow="sm"
-      border="1px solid"
-      borderColor="gray.100"
-      spacing={4}
-      align="flex-start"
-    >
-      <Box
-        bg="green.50"
-        p={3}
-        borderRadius="lg"
-      >
-        <Text fontSize="2xl">🛍️</Text>
-      </Box>
+              {/* Shopify */}
+              <HStack
+                bg="white"
+                p={{ base: 4, md: 6 }}
+                borderRadius="xl"
+                boxShadow="sm"
+                border="1px solid"
+                borderColor="gray.100"
+                spacing={4}
+                align="flex-start"
+              >
+                <Box
+                  bg="green.50"
+                  p={3}
+                  borderRadius="lg"
+                >
+                  <Text fontSize="2xl">🛍️</Text>
+                </Box>
 
-      <Box flex="1">
-        <Heading color="#163A5F" fontSize="lg">
-          Shopify Development
-        </Heading>
+                <Box flex="1">
+                  <Heading color="#163A5F" fontSize="lg">
+                    Shopify Development
+                  </Heading>
 
-        <Text color="gray.600" fontSize="sm" mt={2}>
-          Hands-on experience in Shopify store development,
-          storefront customization and e-commerce functionality.
-        </Text>
+                  <Text color="gray.600" fontSize="sm" mt={2}>
+                    Hands-on experience in Shopify store development,
+                    storefront customization and e-commerce functionality.
+                  </Text>
 
-        <Text color="blue.600" fontWeight="semibold" mt={3} >
-          Project: Zoil.site
-        </Text>
-      </Box>
-    </HStack>
+                  <Text color="blue.600" fontWeight="semibold" mt={3} >
+                    Project: Zoil.site
+                  </Text>
+                </Box>
+              </HStack>
 
-    {/* WordPress */}
-    <HStack
-      bg="white"
-      p={{ base: 4, md: 6 }}
-      borderRadius="xl"
-      boxShadow="sm"
-      border="1px solid"
-      borderColor="gray.100"
-      spacing={4}
-      align="flex-start"
-    >
-      <Box
-        bg="blue.50"
-        p={3}
-        borderRadius="lg"
-      >
-        <Text fontSize="2xl">🌐</Text>
-      </Box>
+              {/* WordPress */}
+              <HStack
+                bg="white"
+                p={{ base: 4, md: 6 }}
+                borderRadius="xl"
+                boxShadow="sm"
+                border="1px solid"
+                borderColor="gray.100"
+                spacing={4}
+                align="flex-start"
+              >
+                <Box
+                  bg="blue.50"
+                  p={3}
+                  borderRadius="lg"
+                >
+                  <Text fontSize="2xl">🌐</Text>
+                </Box>
 
-      <Box flex="1">
-        <Heading color="#163A5F" fontSize="lg">
-          WordPress Development
-        </Heading>
+                <Box flex="1">
+                  <Heading color="#163A5F" fontSize="lg">
+                    WordPress Development
+                  </Heading>
 
-        <Text color="gray.600" fontSize="sm" mt={2}>
-          Practical experience with WordPress, WooCommerce,
-          Elementor and e-commerce website customization.
-        </Text>
+                  <Text color="gray.600" fontSize="sm" mt={2}>
+                    Practical experience with WordPress, WooCommerce,
+                    Elementor and e-commerce website customization.
+                  </Text>
 
-        <Text color="blue.600" fontWeight="semibold" mt={3} as="a" href = "https://naseemenoor.com/">
-          Project: Naseeménoor.com
-        </Text>
-      </Box>
-    </HStack>
+                  <Text color="blue.600" fontWeight="semibold" mt={3} as="a" href="https://naseemenoor.com/">
+                    Project: Naseeménoor.com
+                  </Text>
+                </Box>
+              </HStack>
 
-  </VStack>
-</Box>
+            </VStack>
+          </Box>
 
 
         </Box>

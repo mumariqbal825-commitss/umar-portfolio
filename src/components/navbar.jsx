@@ -5,40 +5,40 @@ import { useState, useEffect } from "react";
 
 function Navbar() {
 
-const [showNavbar, setShowNavbar] = useState(true);
-const [lastScrollY, setLastScrollY] = useState(0);
+  const [showNavbar, setShowNavbar] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
-useEffect(() => {
-  const handleScroll = () => {
-    const currentScrollY = window.scrollY;
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
 
-    if (currentScrollY > lastScrollY && currentScrollY > 100) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
-    }
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setShowNavbar(false);
+      } else {
+        setShowNavbar(true);
+      }
 
-    setLastScrollY(currentScrollY);
-  };
+      setLastScrollY(currentScrollY);
+    };
 
-  window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-  };
-}, [lastScrollY]);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [lastScrollY]);
 
 
   return (
     <Box
       boxShadow="0 2px 12px rgba(0,0,0,0.12)"
-        position="fixed"
-  top={showNavbar ? "0" : "-100px"}
-  left="0"
-  w="100%"
-  zIndex="1000"
-  bg="#163A5F"
-  transition="top 0.35s ease-in-out"
+      position="fixed"
+      top={showNavbar ? "0" : "-100px"}
+      left="0"
+      w="100%"
+      zIndex="1000"
+      bg="#163A5F"
+      transition="top 0.35s ease-in-out"
     >
       <HStack
         justify="space-between"

@@ -10,10 +10,10 @@ function App() {
 
   return (
     <>
-    < Navbar />
-    < HeroSection />
-    <AboutSection />
-    < ContactMe />
+      < Navbar />
+      < HeroSection />
+      <AboutSection />
+      < ContactMe />
     </>
   )
 }

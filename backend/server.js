@@ -83,13 +83,13 @@ if (process.env.NODE_ENV !== "production") {
 app.post("/api/contact", contactLimiter, async (req, res) => {
   try {
     const { name, email, subject, message, website } = req.body;
-// Honeypot Spam Protection
-if (website) {
-  return res.status(400).json({
-    success: false,
-    message: "Spam submission detected."
-  });
-}
+    // Honeypot Spam Protection
+    if (website) {
+      return res.status(400).json({
+        success: false,
+        message: "Spam submission detected."
+      });
+    }
     // Validate required fields
     if (
       typeof name !== "string" ||
